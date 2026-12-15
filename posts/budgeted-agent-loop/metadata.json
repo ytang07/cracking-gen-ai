@@ -1,0 +1,32 @@
+{
+  "id": "budgeted-agent-loop",
+  "title": "A budgeted agent loop",
+  "summary": "Give an agent a finish condition and a budget before giving it another tool.",
+  "type": "pseudocode-blueprint",
+  "topics": [
+    "agent-loops",
+    "budgets",
+    "tool-use"
+  ],
+  "sources": [
+    {
+      "id": "react",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "kind": "paper"
+    }
+  ],
+  "related": [
+    {
+      "id": "agent-feedback-loop",
+      "relation": "builds-on"
+    },
+    {
+      "id": "idempotent-tool-writes",
+      "relation": "complements"
+    }
+  ],
+  "prerequisites": [
+    "agent-feedback-loop"
+  ]
+}

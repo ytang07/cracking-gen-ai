@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PostList from '../components/PostList.astro';
+import { posts, types, repository } from '../lib/content.mjs';
+const first = posts.find(post => post.id === 'agent-feedback-loop');
+const ordered = [first, ...posts.filter(post => post !== first)].filter(Boolean);
+---
+<Layout>
+  <section class="hero">
+    <span class="eyebrow">Notes for agent builders</span>
+    <h1>Build AI agents with examples you can use</h1>
+    <p>Short posts for engineers building AI agents, including developers getting started. Work through concrete examples with reusable skill instructions and implementation blueprints.</p>
+    <div class="actions"><a class="button" href={`/posts/${first?.id || posts[0].id}/`}>Read the first post →</a><a class="text-link" href={repository}>View on GitHub ↗</a></div>
+  </section>
+  <section class="collection">
+    <div class="section-heading"><h2>From the collection</h2><a href="/posts/">All posts →</a></div>
+    <div class="type-links">{Object.entries(types).map(([id, name]) => <a href={`/types/${id}/`}>{name}</a>)}</div>
+    <PostList posts={ordered} />
+  </section>
+</Layout>

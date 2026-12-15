@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PostList from '../../components/PostList.astro';
+import { types, posts } from '../../lib/content.mjs';
+export function getStaticPaths() { return Object.keys(types).map(type => ({ params: { type }, props: { type } })); }
+const { type } = Astro.props;
+---
+<Layout title={types[type]}><section class="page-intro"><a class="eyebrow" href="/posts/">All posts →</a><h1>{types[type]}</h1></section><PostList posts={posts.filter(post => post.type === type)} /></Layout>

@@ -1,0 +1,17 @@
+{
+  "id": "your-post-id",
+  "title": "Your concrete title",
+  "summary": "One sentence readers can quote and share.",
+  "type": "mental-model",
+  "topics": ["your-topic"],
+  "sources": [
+    {
+      "id": "your-source-id",
+      "title": "Primary source",
+      "url": "https://example.com/source",
+      "kind": "article"
+    }
+  ],
+  "prerequisites": [],
+  "related": []
+}

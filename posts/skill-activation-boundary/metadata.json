@@ -1,0 +1,26 @@
+{
+  "id": "skill-activation-boundary",
+  "title": "Give a skill an activation boundary",
+  "summary": "Reusable instructions work better when they say when to activate, what to produce, and when to stop.",
+  "type": "skill-commentary",
+  "topics": [
+    "skills",
+    "instructions",
+    "tool-use"
+  ],
+  "sources": [
+    {
+      "id": "anthropic-skills",
+      "title": "Anthropic skills repository",
+      "url": "https://github.com/anthropics/skills",
+      "kind": "repository"
+    }
+  ],
+  "related": [
+    {
+      "id": "budgeted-agent-loop",
+      "relation": "complements"
+    }
+  ],
+  "prerequisites": []
+}

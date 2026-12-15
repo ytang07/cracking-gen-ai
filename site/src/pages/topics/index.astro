@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { topics, posts } from '../../lib/content.mjs';
+---
+<Layout title="Topics"><section class="page-intro"><span class="eyebrow">Topics</span><h1>Browse by topic</h1><p>A post can cover several topics. Choose a topic to find its posts and follow their reading paths.</p></section><div class="topic-grid">{topics.map(topic => {
+  const count = posts.filter(post => post.topics.includes(topic)).length;
+  return <a href={`/topics/${topic}/`}><strong>{topic}</strong><span>{count} {count === 1 ? 'post' : 'posts'} →</span></a>;
+})}</div></Layout>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 150" role="img" aria-labelledby="title desc">
+  <title id="title">The agent feedback loop</title>
+  <desc id="desc">Choose an action, act through a tool, observe the result, and update what you know before choosing again.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#06B6D4"/></marker></defs>
+  <rect width="920" height="150" rx="10" fill="#0B0F19"/>
+  <g fill="#161E31" stroke="#334155"><rect x="30" y="30" width="160" height="60" rx="6"/><rect x="260" y="30" width="160" height="60" rx="6"/><rect x="490" y="30" width="160" height="60" rx="6"/><rect x="720" y="30" width="160" height="60" rx="6"/></g>
+  <g font-family="system-ui,sans-serif" font-size="20" font-weight="600" fill="#E2E8F0" text-anchor="middle"><text x="110" y="67">Choose</text><text x="340" y="67">Act</text><text x="570" y="67">Observe</text><text x="800" y="67">Update</text></g>
+  <g stroke="#06B6D4" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M195 60H250"/><path d="M425 60H480"/><path d="M655 60H710"/><path d="M800 95V120H110V98"/></g>
+</svg>

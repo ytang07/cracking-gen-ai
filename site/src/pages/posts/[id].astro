@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { posts, byId, types, repository } from '../../lib/content.mjs';
+export function getStaticPaths() { return posts.map(post => ({ params: { id: post.id }, props: { post } })); }
+const { post } = Astro.props;
+const sections = [
+  ['Read first', post.prerequisites],
+  ['Continue with', post.followups],
+  ['Related reading', post.relatedIds],
+];
+---
+<Layout title={post.title} description={post.summary} article>
+  <article class="article">
+    <header class="article-header">
+      <a class="eyebrow" href={`/types/${post.type}/`}>{types[post.type]}</a>
+      <h1>{post.title}</h1>
+      <div class="tags">{post.topics.map(topic => <a href={`/topics/${topic}/`}>{topic}</a>)}</div>
+      <div class="article-actions"><a href={`${repository}/tree/main/posts/${post.id}`}>View on GitHub ↗</a><a href={`${repository}/edit/main/posts/${post.id}/README.md`}>Edit this post ↗</a><button id="share" type="button">Copy link</button><span id="copy-status" role="status"></span></div>
+    </header>
+    <div class="prose" set:html={post.html} />
+    <aside class="reading-path" aria-label="Connected posts">
+      {sections.map(([label, ids]) => ids.length > 0 && <section><h2>{label}</h2><ul>{ids.map(id => {
+        const next = byId.get(id);
+        return <li><a href={`/posts/${id}/`}>{next.title} →</a><p>{next.summary}</p></li>;
+      })}</ul></section>)}
+    </aside>
+  </article>
+  <script>
+    document.querySelector('#share')?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href); document.querySelector('#copy-status')!.textContent = 'Link copied'; }
+      catch { document.querySelector('#copy-status')!.textContent = 'Copy the URL from your address bar'; }
+    });
+    for (const block of document.querySelectorAll('.prose pre')) {
+      const button = document.createElement('button');
+      button.textContent = 'Copy'; button.type = 'button'; button.className = 'copy-code';
+      button.setAttribute('aria-label', 'Copy code');
+      button.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(block.querySelector('code')!.textContent || ''); button.textContent = 'Copied'; }
+        catch { button.textContent = 'Select code to copy'; }
+      });
+      block.append(button);
+    }
+  </script>
+</Layout>

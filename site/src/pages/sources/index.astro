@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { sources, posts } from '../../lib/content.mjs';
+---
+<Layout title="Sources"><section class="page-intro"><span class="eyebrow">Read the originals</span><h1>Browse the sources</h1><p>Find the papers, repositories, and documentation cited by each post.</p></section><div class="post-list">{sources.map(source => {
+  const count = posts.filter(post => post.sources.some(item => item.id === source.id)).length;
+  return <article class="post-card"><span class="eyebrow">{source.kind}</span><h2><a href={`/sources/${source.id}/`}>{source.title}</a></h2><p>Cited in {count} {count === 1 ? 'post' : 'posts'}</p></article>;
+})}</div></Layout>

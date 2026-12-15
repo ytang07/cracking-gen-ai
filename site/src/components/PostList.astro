@@ -1,0 +1,12 @@
+---
+import { types } from '../lib/content.mjs';
+const { posts } = Astro.props;
+---
+<div class="post-list">
+  {posts.map(post => <article class="post-card" data-title={`${post.title} ${post.summary} ${post.topics.join(' ')}`.toLowerCase()} data-type={post.type}>
+    <span class="eyebrow">{types[post.type]}</span>
+    <h2><a href={`/posts/${post.id}/`}>{post.title}</a></h2>
+    <p>{post.summary}</p>
+    <div class="tags">{post.topics.map(topic => <a href={`/topics/${topic}/`}>{topic}</a>)}</div>
+  </article>)}
+</div>

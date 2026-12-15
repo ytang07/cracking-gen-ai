@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PostList from '../../components/PostList.astro';
+import { topics, posts } from '../../lib/content.mjs';
+export function getStaticPaths() { return topics.map(topic => ({ params: { topic }, props: { topic } })); }
+const { topic } = Astro.props;
+---
+<Layout title={topic}><section class="page-intro"><a class="eyebrow" href="/topics/">All topics →</a><h1>{topic}</h1></section><PostList posts={posts.filter(post => post.topics.includes(topic))} /></Layout>

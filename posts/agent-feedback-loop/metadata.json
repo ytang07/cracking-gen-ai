@@ -1,0 +1,29 @@
+{
+  "id": "agent-feedback-loop",
+  "title": "An agent is a feedback loop",
+  "summary": "An agent becomes useful when it checks what happened and uses that evidence to decide what to do next.",
+  "type": "mental-model",
+  "topics": [
+    "agent-loops",
+    "tool-use"
+  ],
+  "sources": [
+    {
+      "id": "react",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "kind": "paper"
+    }
+  ],
+  "related": [
+    {
+      "id": "budgeted-agent-loop",
+      "relation": "complements"
+    },
+    {
+      "id": "outcome-evaluation",
+      "relation": "complements"
+    }
+  ],
+  "prerequisites": []
+}

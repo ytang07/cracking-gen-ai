@@ -1,0 +1,331 @@
+{
+  "schema_version": 2,
+  "nodes": [
+    {
+      "id": "post:agent-feedback-loop",
+      "kind": "post",
+      "slug": "agent-feedback-loop",
+      "title": "An agent is a feedback loop",
+      "summary": "An agent becomes useful when it checks what happened and uses that evidence to decide what to do next.",
+      "type": "mental-model",
+      "path": "posts/agent-feedback-loop/README.md",
+      "topics": [
+        "agent-loops",
+        "tool-use"
+      ],
+      "prerequisites": [],
+      "followups": [
+        "budgeted-agent-loop"
+      ],
+      "related": [
+        "outcome-evaluation"
+      ]
+    },
+    {
+      "id": "post:budgeted-agent-loop",
+      "kind": "post",
+      "slug": "budgeted-agent-loop",
+      "title": "A budgeted agent loop",
+      "summary": "Give an agent a finish condition and a budget before giving it another tool.",
+      "type": "pseudocode-blueprint",
+      "path": "posts/budgeted-agent-loop/README.md",
+      "topics": [
+        "agent-loops",
+        "budgets",
+        "tool-use"
+      ],
+      "prerequisites": [
+        "agent-feedback-loop"
+      ],
+      "followups": [],
+      "related": [
+        "idempotent-tool-writes",
+        "skill-activation-boundary"
+      ]
+    },
+    {
+      "id": "post:idempotent-tool-writes",
+      "kind": "post",
+      "slug": "idempotent-tool-writes",
+      "title": "Retries need an operation identity",
+      "summary": "A retry should repeat the same intended operation, not create a second one.",
+      "type": "production-pattern",
+      "path": "posts/idempotent-tool-writes/README.md",
+      "topics": [
+        "idempotency",
+        "reliability",
+        "tool-use"
+      ],
+      "prerequisites": [],
+      "followups": [],
+      "related": [
+        "budgeted-agent-loop"
+      ]
+    },
+    {
+      "id": "post:outcome-evaluation",
+      "kind": "post",
+      "slug": "outcome-evaluation",
+      "title": "Evaluate the outcome, not just the answer",
+      "summary": "An agent’s final message is one observation; the state it leaves behind is the result you need to evaluate.",
+      "type": "research",
+      "path": "posts/outcome-evaluation/README.md",
+      "topics": [
+        "agent-loops",
+        "evaluation",
+        "reliability"
+      ],
+      "prerequisites": [],
+      "followups": [],
+      "related": [
+        "agent-feedback-loop"
+      ]
+    },
+    {
+      "id": "post:skill-activation-boundary",
+      "kind": "post",
+      "slug": "skill-activation-boundary",
+      "title": "Give a skill an activation boundary",
+      "summary": "Reusable instructions work better when they say when to activate, what to produce, and when to stop.",
+      "type": "skill-commentary",
+      "path": "posts/skill-activation-boundary/README.md",
+      "topics": [
+        "instructions",
+        "skills",
+        "tool-use"
+      ],
+      "prerequisites": [],
+      "followups": [],
+      "related": [
+        "budgeted-agent-loop"
+      ]
+    },
+    {
+      "id": "source:anthropic-skills",
+      "kind": "source",
+      "slug": "anthropic-skills",
+      "title": "Anthropic skills repository",
+      "url": "https://github.com/anthropics/skills",
+      "source_kind": "repository"
+    },
+    {
+      "id": "source:react",
+      "kind": "source",
+      "slug": "react",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "source_kind": "paper"
+    },
+    {
+      "id": "source:stripe-idempotency",
+      "kind": "source",
+      "slug": "stripe-idempotency",
+      "title": "Stripe: Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source_kind": "documentation"
+    },
+    {
+      "id": "source:swe-bench",
+      "kind": "source",
+      "slug": "swe-bench",
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "url": "https://arxiv.org/abs/2310.06770",
+      "source_kind": "paper"
+    },
+    {
+      "id": "source:tau-bench",
+      "kind": "source",
+      "slug": "tau-bench",
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "url": "https://arxiv.org/abs/2406.12045",
+      "source_kind": "paper"
+    },
+    {
+      "id": "topic:agent-loops",
+      "kind": "topic",
+      "label": "agent-loops"
+    },
+    {
+      "id": "topic:budgets",
+      "kind": "topic",
+      "label": "budgets"
+    },
+    {
+      "id": "topic:evaluation",
+      "kind": "topic",
+      "label": "evaluation"
+    },
+    {
+      "id": "topic:idempotency",
+      "kind": "topic",
+      "label": "idempotency"
+    },
+    {
+      "id": "topic:instructions",
+      "kind": "topic",
+      "label": "instructions"
+    },
+    {
+      "id": "topic:reliability",
+      "kind": "topic",
+      "label": "reliability"
+    },
+    {
+      "id": "topic:skills",
+      "kind": "topic",
+      "label": "skills"
+    },
+    {
+      "id": "topic:tool-use",
+      "kind": "topic",
+      "label": "tool-use"
+    }
+  ],
+  "edges": [
+    {
+      "from": "post:agent-feedback-loop",
+      "to": "post:budgeted-agent-loop",
+      "relation": "complements"
+    },
+    {
+      "from": "post:agent-feedback-loop",
+      "to": "post:budgeted-agent-loop",
+      "relation": "follow-up"
+    },
+    {
+      "from": "post:agent-feedback-loop",
+      "to": "post:outcome-evaluation",
+      "relation": "complements"
+    },
+    {
+      "from": "post:agent-feedback-loop",
+      "to": "source:react",
+      "relation": "cites"
+    },
+    {
+      "from": "post:agent-feedback-loop",
+      "to": "topic:agent-loops",
+      "relation": "tagged-with"
+    },
+    {
+      "from": "post:agent-feedback-loop",
+      "to": "topic:tool-use",
+      "relation": "tagged-with"
+    },
+    {
+      "from": "post:budgeted-agent-loop",
+      "to": "post:agent-feedback-loop",
+      "relation": "builds-on"
+    },
+    {
+      "from": "post:budgeted-agent-loop",
+      "to": "post:agent-feedback-loop",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "post:budgeted-agent-loop",
+      "to": "post:idempotent-tool-writes",
+      "relation": "complements"
+    },
+    {
+      "from": "post:budgeted-agent-loop",
+      "to": "source:react",
+      "relation": "cites"
+    },
+    {
+      "from": "post:budgeted-agent-loop",
+      "to": "topic:agent-loops",
+      "relation": "tagged-with"
+    },
+    {
+      "from": "post:budgeted-agent-loop",
+      "to": "topic:budgets",
+      "relation": "tagged-with"
+    },
+    {
+      "from": "post:budgeted-agent-loop",
+      "to": "topic:tool-use",
+      "relation": "tagged-with"
+    },
+    {
+      "from": "post:idempotent-tool-writes",
+      "to": "post:budgeted-agent-loop",
+      "relation": "complements"
+    },
+    {
+      "from": "post:idempotent-tool-writes",
+      "to": "source:stripe-idempotency",
+      "relation": "cites"
+    },
+    {
+      "from": "post:idempotent-tool-writes",
+      "to": "topic:idempotency",
+      "relation": "tagged-with"
+    },
+    {
+      "from": "post:idempotent-tool-writes",
+      "to": "topic:reliability",
+      "relation": "tagged-with"
+    },
+    {
+      "from": "post:idempotent-tool-writes",
+      "to": "topic:tool-use",
+      "relation": "tagged-with"
+    },
+    {
+      "from": "post:outcome-evaluation",
+      "to": "post:agent-feedback-loop",
+      "relation": "builds-on"
+    },
+    {
+      "from": "post:outcome-evaluation",
+      "to": "source:swe-bench",
+      "relation": "cites"
+    },
+    {
+      "from": "post:outcome-evaluation",
+      "to": "source:tau-bench",
+      "relation": "cites"
+    },
+    {
+      "from": "post:outcome-evaluation",
+      "to": "topic:agent-loops",
+      "relation": "tagged-with"
+    },
+    {
+      "from": "post:outcome-evaluation",
+      "to": "topic:evaluation",
+      "relation": "tagged-with"
+    },
+    {
+      "from": "post:outcome-evaluation",
+      "to": "topic:reliability",
+      "relation": "tagged-with"
+    },
+    {
+      "from": "post:skill-activation-boundary",
+      "to": "post:budgeted-agent-loop",
+      "relation": "complements"
+    },
+    {
+      "from": "post:skill-activation-boundary",
+      "to": "source:anthropic-skills",
+      "relation": "cites"
+    },
+    {
+      "from": "post:skill-activation-boundary",
+      "to": "topic:instructions",
+      "relation": "tagged-with"
+    },
+    {
+      "from": "post:skill-activation-boundary",
+      "to": "topic:skills",
+      "relation": "tagged-with"
+    },
+    {
+      "from": "post:skill-activation-boundary",
+      "to": "topic:tool-use",
+      "relation": "tagged-with"
+    }
+  ]
+}

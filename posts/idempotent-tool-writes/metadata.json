@@ -1,0 +1,26 @@
+{
+  "id": "idempotent-tool-writes",
+  "title": "Retries need an operation identity",
+  "summary": "A retry should repeat the same intended operation, not create a second one.",
+  "type": "production-pattern",
+  "topics": [
+    "reliability",
+    "tool-use",
+    "idempotency"
+  ],
+  "sources": [
+    {
+      "id": "stripe-idempotency",
+      "title": "Stripe: Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "kind": "documentation"
+    }
+  ],
+  "related": [
+    {
+      "id": "budgeted-agent-loop",
+      "relation": "complements"
+    }
+  ],
+  "prerequisites": []
+}

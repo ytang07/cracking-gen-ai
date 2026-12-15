@@ -1,0 +1,32 @@
+{
+  "id": "outcome-evaluation",
+  "title": "Evaluate the outcome, not just the answer",
+  "summary": "An agent’s final message is one observation; the state it leaves behind is the result you need to evaluate.",
+  "type": "research",
+  "topics": [
+    "evaluation",
+    "reliability",
+    "agent-loops"
+  ],
+  "sources": [
+    {
+      "id": "swe-bench",
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "url": "https://arxiv.org/abs/2310.06770",
+      "kind": "paper"
+    },
+    {
+      "id": "tau-bench",
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "url": "https://arxiv.org/abs/2406.12045",
+      "kind": "paper"
+    }
+  ],
+  "related": [
+    {
+      "id": "agent-feedback-loop",
+      "relation": "builds-on"
+    }
+  ],
+  "prerequisites": []
+}

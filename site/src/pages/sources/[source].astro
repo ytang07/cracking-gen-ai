@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PostList from '../../components/PostList.astro';
+import { sources, posts } from '../../lib/content.mjs';
+export function getStaticPaths() { return sources.map(source => ({ params: { source: source.id }, props: { source } })); }
+const { source } = Astro.props;
+---
+<Layout title={source.title}><section class="page-intro"><a class="eyebrow" href="/sources/">All sources →</a><h1>{source.title}</h1><p><a class="text-link" href={source.url}>Read the original ↗</a></p></section><PostList posts={posts.filter(post => post.sources.some(item => item.id === source.id))} /></Layout>
